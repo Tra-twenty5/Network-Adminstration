@@ -12,3 +12,11 @@ services:
     container_name: neth_sopheaktra-client
     ports:
       - "8157:80"
+
+  fastapi:
+    build: 
+      context: .
+      dockerfile: fastapi/dockerfile
+    container_name: neth_sopheaktra-fastapi 
+    ports:
+      - "8158:8000"

@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+RUN pip install fastapi[standard]
+
+COPY fastapi/ fastapi/
+
+EXPOSE 8000
+
+CMD [ "fastapi", "run", "fastapi/main.py" ]
