@@ -1,9 +1,9 @@
 FROM python:3.11-slim
 
-RUN pip install fastapi[standard]
-
 COPY fastapi/ fastapi/
+
+RUN pip install fastapi[standard] pymongo
 
 EXPOSE 8000
 
-CMD [ "fastapi", "run", "fastapi/main.py" ]
+CMD ["fastapi", "run", "fastapi/main.py"]
