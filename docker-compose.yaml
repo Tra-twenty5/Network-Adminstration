@@ -18,11 +18,14 @@ services:
       context: .
       dockerfile: fastapi/Dockerfile
     container_name: neth_sopheaktra-fastapi 
-    ports:
-      - "8158:8000"
-
     depends_on:
       - mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME:-admin}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:-adminadmin}
+    ports:
+      - "8158:8000"
+    
 
   mongodb:
     build:
@@ -30,7 +33,7 @@ services:
       dockerfile: mongodb/Dockerfile
     container_name: neth_sopheaktra-mongodb
     environment:
-      - MONGO_INITDB_ROOT_USERNAME=$MONGO_INITDB_ROOT_USERNAME
-      - MONGO_INITDB_ROOT_PASSWORD=$MONGO_INITDB_ROOT_PASSWORD
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME:-admin}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:-adminadmin}
     ports:
       - "8159:27017"
